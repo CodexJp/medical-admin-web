@@ -109,8 +109,7 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .band:hover .grip{opacity:1}
 .band>svg{color:var(--blue-text)}
 .gname{font-size:11px;font-weight:600;color:var(--blue-text);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.chip{font:500 10px/1 var(--mono);color:var(--blue-text);background:var(--surface);border:1px solid var(--blue-500);border-radius:4px;padding:3px 6px;white-space:nowrap;transition:background .2s,color .2s}
-.chip.flash{background:var(--blue-600);color:#fff}
+.grp.flash{box-shadow:0 0 0 3px rgba(59,130,246,.35)}
 .sp{flex:1}
 .tool{width:28px;height:28px;border-radius:6px;border:0;background:transparent;color:var(--blue-text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .tool:hover:not([aria-disabled=true]){background:var(--surface)}
@@ -163,7 +162,6 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .ruler i:last-child{border-right:0}
 .ruler i.on{background:var(--blue-50)}
 .ruler i.mark{border-right:2px solid var(--blue-500)}
-.ruler i.mark::after{content:attr(data-c);position:absolute;top:24px;right:-5px;font:600 10px var(--mono);color:var(--blue-text)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--ink-fg);padding:9px 14px;border-radius:8px;font-weight:500;opacity:0;pointer-events:none;transition:all .25s cubic-bezier(.16,1,.3,1);z-index:60;max-width:90vw;box-shadow:var(--shadow-card)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -174,7 +172,7 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .gal .grp{pointer-events:none}
 .gal .toast-s{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:var(--ink);color:var(--ink-fg);font-size:11px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap}
 .gal .badge{display:block}
-.gal .rulerhost{position:relative;height:26px;margin-bottom:26px}
+.gal .rulerhost{position:relative;height:22px;margin-bottom:16px}
 .gal .rulerhost .ruler{position:absolute;left:0;right:0;top:0}
 .gal .cv{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:start}
 .gal .grp,.gal .gbody{min-width:0}
@@ -247,7 +245,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
 
     <ol class="try">
       <li><span class="n">1</span><div><b>Alto</b><small>Pase el mouse por un grupo y arrastre la pestaña de la esquina inferior derecha. El grupo mide el mayor entre su contenido y ese alto mínimo; los grupos de abajo suben o bajan solos.</small></div></li>
-      <li><span class="n">2</span><div><b>Ancho <span class="pill sm">Sujeto a decisión</span></b><small>Con el interruptor encendido, la misma esquina también ajusta el ancho a 4, 6, 8 o 12 de 12 y las preguntas se reacomodan solas. Apagado, solo cambia el alto.</small></div></li>
+      <li><span class="n">2</span><div><b>Ancho <span class="pill sm">Sujeto a decisión</span></b><small>Con el interruptor encendido, la misma esquina también ajusta el ancho por pasos y las preguntas se reacomodan solas. Apagado, solo cambia el alto.</small></div></li>
       <li><span class="n">3</span><div><b>Orden</b><small>Arrastre la banda azul para cambiar el grupo de lugar con su vecino. Con teclado, use los chevrones de la banda. No se guarda posición x/y.</small></div></li>
     </ol>
 
@@ -257,7 +255,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
         <button type="button" id="m-read" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg>Lectura</button>
       </div>
       <div class="grp-r">
-        <button type="button" class="btn" id="wide" aria-pressed="false">Ancho en 12 columnas: apagado</button>
+        <button type="button" class="btn" id="wide" aria-pressed="false">Ancho ajustable: apagado</button>
         <button type="button" class="btn" id="reset"><svg class="i"><use href="#i-reset"/></svg>Reiniciar ejemplo</button>
       </div>
     </div>
@@ -284,7 +282,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
       <article class="card"><h3>Para usted</h3>
         <ul>
           <li>Cuando el alto es mayor que el contenido, ¿las preguntas de texto se estiran para llenar el espacio (lo que ve arriba) o prefiere que quede espacio libre debajo?</li>
-          <li>¿Le sirven los anchos 4, 6, 8 y 12 de 12 o necesita más pasos?</li>
+          <li>¿Le sirven cuatro anchos posibles (un tercio, la mitad, dos tercios y completo) o necesita más pasos?</li>
           <li>En lectura, ¿se mantiene oculto el nombre del grupo, como hoy?</li>
         </ul></article>
       <article class="card"><h3>Para arquitectura y producto</h3>
@@ -320,7 +318,6 @@ function say(msg,silent){live.textContent='';setTimeout(function(){live.textCont
 function locate(id,arr,parent){arr=arr||model;for(var i=0;i<arr.length;i++){var n=arr[i];if(n.kind!=='g')continue;
   if(n.id===id)return{node:n,arr:arr,idx:i,parent:parent||null};var r=locate(id,n.items,n);if(r)return r}return null}
 function eff(g){return wideOn?g.span:12}
-function chipText(g){return(wideOn?g.span+'/12 · ':'')+(g.minH?'mín. '+g.minH+' px':'alto auto')}
 function svg(n,c){return'<svg class="i'+(c?' '+c:'')+'" aria-hidden="true"><use href="#'+n+'"/></svg>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function qHtml(q){
@@ -328,12 +325,12 @@ function qHtml(q){
   return'<div class="q"><label>'+esc(q.label)+(q.req?' <i>*</i>':'')+'</label>'+c+'</div>'}
 function bodyMin(h){return h?'min-height:'+Math.max(0,h-CHROME)+'px':''}
 function handleHtml(g,extra){
-  return'<button type="button" class="handle'+(extra||'')+'" role="slider" aria-label="Redimensionar el grupo '+esc(g.name)+'" aria-valuemin="'+MIN_H+'" aria-valuenow="'+(g.minH||MIN_H)+'" aria-valuetext="'+(g.minH?'alto mínimo '+g.minH+' píxeles':'alto automático')+'" data-tip="Arrastre para redimensionar. El grupo mide el mayor entre su contenido y el alto que fije.">'+'<span class="badge"></span></button>'}
+  return'<button type="button" class="handle'+(extra||'')+'" role="slider" aria-label="Redimensionar el grupo '+esc(g.name)+'" aria-valuemin="'+MIN_H+'" aria-valuenow="'+(g.minH||MIN_H)+'" aria-valuetext="'+(g.minH?'alto fijado':'alto automático')+'" data-tip="Arrastre para redimensionar. El grupo mide el mayor entre su contenido y el alto que fije.">'+'<span class="badge"></span></button>'}
 function gHtml(g,sibs){
   var gi=sibs.filter(function(x){return x.kind==='g'}),k=gi.indexOf(g);
   var items=g.items.map(function(n){return n.kind==='g'?gHtml(n,g.items):qHtml(n)}).join('');
   return'<section class="grp'+(g.sub?' sub':'')+'" role="listitem" data-id="'+g.id+'" style="grid-column:span '+eff(g)+'">'+
-   '<div class="band" data-band><span class="grip" title="Arrastre para mover el grupo">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+esc(g.name)+'</span><span class="chip" data-chip>'+chipText(g)+'</span><span class="sp"></span>'+
+   '<div class="band" data-band><span class="grip" title="Arrastre para mover el grupo">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+esc(g.name)+'</span><span class="sp"></span>'+
    '<button type="button" class="tool" data-act="up" title="Subir grupo" aria-label="Subir grupo '+esc(g.name)+'"'+(k<=0?' aria-disabled="true"':'')+'>'+svg('i-up')+'</button>'+
    '<button type="button" class="tool" data-act="down" title="Bajar grupo" aria-label="Bajar grupo '+esc(g.name)+'"'+(k>=gi.length-1?' aria-disabled="true"':'')+'>'+svg('i-down')+'</button></div>'+
    '<div class="gbody" style="'+bodyMin(g.minH)+'">'+items+'<div class="content-line"><span></span></div></div><div class="guide-h"></div>'+handleHtml(g)+'</section>'}
@@ -344,7 +341,7 @@ function setMode(r){readMode=r;$('#frame').classList.toggle('read',r);$('#m-edit
   say(r?'Vista de lectura: sin esquinas ni bandas. Así lo ve quien atiende.':'Vista de edición',true)}
 $('#m-edit').onclick=function(){setMode(false)};$('#m-read').onclick=function(){setMode(true)};
 $('#reset').onclick=function(){model=initial();render();say('Ejemplo reiniciado')};
-$('#wide').onclick=function(){wideOn=!wideOn;this.setAttribute('aria-pressed',wideOn);this.textContent='Ancho en 12 columnas: '+(wideOn?'encendido':'apagado');
+$('#wide').onclick=function(){wideOn=!wideOn;this.setAttribute('aria-pressed',wideOn);this.textContent='Ancho ajustable: '+(wideOn?'encendido':'apagado');
   $('#frame').classList.toggle('wide-on',wideOn);render();say(wideOn?'Ancho encendido: la esquina cambia alto y ancho (propuesta sujeta a decisión)':'Ancho apagado: todos los grupos a ancho completo y la esquina solo cambia el alto')};
 
 function swapMove(id,dir){var L=locate(id);if(!L)return;var arr=L.arr,i=L.idx,j=i+dir;
@@ -360,8 +357,8 @@ canvas.addEventListener('click',function(e){var b=e.target.closest('[data-act]')
 /* ---------- redimensionar con la esquina ---------- */
 function snap(raw){var b=SPANS[0],d=1e9;SPANS.forEach(function(s){var x=Math.abs(s-raw);if(x<d){d=x;b=s}});return b}
 function natural(grp){var body=grp.querySelector(':scope>.gbody'),m=body.style.minHeight;body.style.minHeight='0px';var h=grp.offsetHeight;body.style.minHeight=m;return h}
-function setChip(grp,g){grp.querySelector(':scope>.band [data-chip]').textContent=chipText(g)}
-function flash(grp){var c=grp.querySelector(':scope>.band [data-chip]');c.classList.add('flash');setTimeout(function(){c.classList.remove('flash')},900)}
+function setChip(){}
+function flash(grp){grp.classList.add('flash');setTimeout(function(){grp.classList.remove('flash')},900)}
 var ruler;
 function mkRuler(parent,span){ruler=document.createElement('div');ruler.className='ruler';ruler.setAttribute('aria-hidden','true');
   var h='';for(var c=1;c<=12;c++)h+='<i data-c="'+c+'" class="'+(c<=span?'on':'')+(SPANS.indexOf(c)>-1?' mark':'')+'"></i>';ruler.innerHTML=h;
@@ -370,33 +367,32 @@ function mkRuler(parent,span){ruler=document.createElement('div');ruler.classNam
   ruler.style.top=Math.max(8,pr.top-34)+'px';document.body.appendChild(ruler)}
 function upRuler(span){[].forEach.call(ruler.children,function(i,k){i.classList.toggle('on',k<span)})}
 function applyH(grp,g,h){g.minH=h;grp.querySelector(':scope>.gbody').style.minHeight=Math.max(0,h-CHROME)+'px';setChip(grp,g)}
-function hBadge(h,nat,span){var w=span?'<small>Ancho '+span+' de 12 columnas</small>':'';
-  return h<=nat?'<span>Mínimo '+h+' px</span><small>El contenido ya ocupa '+nat+' px: el grupo no baja de ahí.</small>'+w:'<span>Alto mínimo '+h+' px</span><small>Contenido: '+nat+' px</small>'+w}
+function hBadge(h,nat){return h<=nat?'<span>No baja más</span><small>Su contenido lo mantiene de este tamaño.</small>':''}
 
 function startResize(e,hd){
   e.preventDefault();var grp=hd.closest('.grp'),g=locate(grp.dataset.id).node,badge=hd.querySelector('.badge');
   hd.setPointerCapture(e.pointerId);hd.classList.add('is-drag');grp.classList.add('resizing');
   var parent=grp.parentElement,body=grp.querySelector(':scope>.gbody'),nat=natural(grp),startH=grp.offsetHeight,sy=e.clientY;
-  var cl=body.querySelector(':scope>.content-line');cl.style.top=Math.max(0,nat-CHROME)+'px';cl.firstChild.textContent='Contenido '+nat+' px';
+  var cl=body.querySelector(':scope>.content-line');cl.style.top=Math.max(0,nat-CHROME)+'px';cl.firstChild.textContent='Contenido';
   var cs=getComputedStyle(parent),gap=parseFloat(cs.columnGap)||0,inner=parent.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),col=(inner+gap)/12;
   if(wideOn)mkRuler(parent,g.span);
   var touched=false;
   var mv=function(ev){if(Math.abs(ev.clientY-sy)>=4)touched=true;var h=touched?Math.max(MIN_H,Math.round((startH+ev.clientY-sy)/4)*4):(g.minH||nat);if(touched)applyH(grp,g,h);hd.setAttribute('aria-valuenow',h);
     if(wideOn){var s=snap((ev.clientX-grp.getBoundingClientRect().left+gap)/col);if(s!==g.span){g.span=s;grp.style.gridColumn='span '+s;setChip(grp,g);upRuler(s)}}
-    badge.innerHTML=hBadge(h,nat,wideOn?g.span:0)};
+    var bt=hBadge(h,nat);badge.innerHTML=bt;badge.style.display=bt?'block':'none'};
   mv(e);
   var up=function(){hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);
     hd.classList.remove('is-drag');grp.classList.remove('resizing');if(ruler){ruler.remove();ruler=null}
-    hd.setAttribute('aria-valuetext','alto mínimo '+g.minH+' píxeles');flash(grp);
-    say('Grupo «'+g.name+'»: alto mínimo '+g.minH+' px'+(wideOn?' · ancho '+g.span+' de 12':''))};
+    hd.setAttribute('aria-valuetext','alto fijado');flash(grp);
+    say('Tamaño del grupo «'+g.name+'» actualizado')};
   hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up)}
 
 canvas.addEventListener('keydown',function(e){var hd=e.target.closest('.handle');if(!hd)return;
   var grp=hd.closest('.grp'),g=locate(grp.dataset.id).node,key=e.key;
   if(key==='ArrowUp'||key==='ArrowDown'){e.preventDefault();var st=e.shiftKey?32:8,cur=g.minH||natural(grp),h=Math.max(MIN_H,cur+(key==='ArrowDown'?st:-st));
-    applyH(grp,g,h);hd.setAttribute('aria-valuenow',h);hd.setAttribute('aria-valuetext','alto mínimo '+h+' píxeles');say('Alto mínimo: '+h+' px',true);flash(grp)}
+    applyH(grp,g,h);hd.setAttribute('aria-valuenow',h);hd.setAttribute('aria-valuetext','alto fijado');say('Alto del grupo actualizado',true);flash(grp)}
   else if(wideOn&&(key==='ArrowLeft'||key==='ArrowRight')){e.preventDefault();var i=SPANS.indexOf(g.span)+(key==='ArrowRight'?1:-1);if(i<0||i>=SPANS.length)return;
-    g.span=SPANS[i];grp.style.gridColumn='span '+g.span;setChip(grp,g);say('Ancho: '+g.span+' de 12 columnas',true);flash(grp)}});
+    g.span=SPANS[i];grp.style.gridColumn='span '+g.span;setChip(grp,g);say('Ancho del grupo actualizado',true);flash(grp)}});
 
 /* ---------- reordenar por la banda ---------- */
 function startReorder(e,band){
@@ -431,9 +427,8 @@ canvas.addEventListener('pointerdown',function(e){if(readMode||e.button!==0)retu
 /* ---------- galería de estados ---------- */
 function miniGrp(o){
   o=o||{};var span=o.span||12,minH=o.minH||0;
-  var chip=(o.wide?span+'/12 · ':'')+(minH?'mín. '+minH+' px':'alto auto');
   var hd=o.noHandles?'':'<button type="button" tabindex="-1" class="handle'+(o.hs||'')+'" data-tip="Arrastre para redimensionar. El grupo mide el mayor entre su contenido y el alto que fije.">'+(o.badge?'<span class="badge">'+o.badge+'</span>':'')+'</button>';
-  var band=o.noHandles?'':'<div class="band"><span class="grip">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+(o.name||'Signos vitales')+'</span><span class="chip'+(o.flash?' flash':'')+'">'+chip+'</span><span class="sp"></span><span class="tool">'+svg('i-up')+'</span><span class="tool">'+svg('i-down')+'</span></div>';
+  var band=o.noHandles?'':'<div class="band"><span class="grip">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+(o.name||'Signos vitales')+'</span><span class="sp"></span><span class="tool">'+svg('i-up')+'</span><span class="tool">'+svg('i-down')+'</span></div>';
   var qs=(o.qs||['Presión arterial|mmHg|text|1','Frecuencia cardíaca|lpm']).map(function(x){var a=x.split('|');return qHtml(Q(a[0],a[1],a[2]||'text',a[3]))}).join('');
   return'<section class="grp mini'+(o.cls?' '+o.cls:'')+'" style="grid-column:span '+span+'">'+band+'<div class="gbody" style="'+bodyMin(minH)+'">'+qs+'<div class="content-line"><span></span></div></div><div class="guide-h"></div>'+hd+'</section>'}
 function cv(x){return'<div class="cv">'+x+'</div>'}
@@ -441,16 +436,16 @@ var four=['Presión arterial|mmHg|text|1','Frecuencia cardíaca|lpm','Temperatur
 var frames=[
  {t:'Reposo',d:'Sin hover, la esquina no se ve: el grupo queda limpio, igual que las preguntas.',h:cv(miniGrp({}))},
  {t:'Pasa el mouse o enfoca',d:'Aparece la pestaña de la esquina y explica qué hace. También aparece con el teclado.',h:cv(miniGrp({hs:' is-hover'})),pad:60},
- {t:'Arrastrando',d:'Muestra la medida, una guía azul y hasta dónde llega el contenido. Los grupos de abajo se reacomodan en vivo.',h:cv(miniGrp({minH:200,cls:'show-guide',hs:' is-drag',badge:'<span>Alto mínimo 200 px</span><small>Contenido: <b data-nat>—</b> px</small>'})),pad:34},
- {t:'Mínimo alcanzado',d:'Bajo el contenido no se puede ir: el alto es un mínimo y el grupo sigue creciendo con lo que tiene dentro.',h:cv(miniGrp({minH:40,cls:'show-guide',hs:' is-drag',badge:'<span>Mínimo 40 px</span><small>El contenido ya ocupa <b data-nat>—</b> px: el grupo no baja de ahí.</small>'})),pad:34},
- {t:'Soltado',d:'La etiqueta de la banda se actualiza y un aviso confirma el cambio.',h:cv(miniGrp({minH:200,flash:1})),toast:'Grupo «Signos vitales»: alto mínimo 200 px',pad:48},
- {t:'Ancho',pill:1,d:'Con el ancho encendido, la misma esquina muestra la regla de 12 columnas con marcas en 4, 6, 8 y 12. Las preguntas pasan a una columna al achicar.',h:cv(miniGrp({span:6,wide:1,minH:160,hs:' is-drag',cls:'resizing show-guide',qs:four,badge:'<span>Alto mínimo 160 px</span><small>Ancho 6 de 12 columnas</small>'})),ruler:6,pad:34},
+ {t:'Arrastrando',d:'Muestra una guía azul y hasta dónde llega el contenido. Los grupos de abajo se reacomodan en vivo.',h:cv(miniGrp({minH:200,cls:'show-guide',hs:' is-drag'})),pad:34},
+ {t:'Mínimo alcanzado',d:'Bajo el contenido no se puede ir: el alto es un mínimo y el grupo sigue creciendo con lo que tiene dentro.',h:cv(miniGrp({minH:40,cls:'show-guide',hs:' is-drag',badge:'<span>No baja más</span><small>Su contenido lo mantiene de este tamaño.</small>'})),pad:34},
+ {t:'Soltado',d:'El grupo queda del tamaño elegido y un aviso confirma el cambio.',h:cv(miniGrp({minH:200,flash:1})),toast:'Tamaño del grupo «Signos vitales» actualizado',pad:48},
+ {t:'Ancho',pill:1,d:'Con el ancho encendido, la misma esquina ajusta el ancho por pasos, con una regla de marcas sin cifras. Las preguntas pasan a una columna al achicar.',h:cv(miniGrp({span:6,wide:1,minH:160,hs:' is-drag',cls:'resizing show-guide',qs:four,})),ruler:6,pad:34},
  {t:'Lectura (sin esquinas)',d:'Quien atiende no ve esquinas, bandas ni bordes de edición. El alto y el ancho sí se respetan.',h:cv(miniGrp({noHandles:1,minH:140})),read:1}
 ];
 var gal=$('#gal'),html='';
 frames.forEach(function(f,i){html+='<article class="card"><h3><span class="mono">'+(i+1)+'</span>'+f.t+(f.pill?' <span class="pill sm">Sujeto a decisión</span>':'')+'</h3><div class="stage'+(f.read?' read':'')+'" style="padding-top:'+(f.ruler?'14px':'24px')+';padding-bottom:'+(f.pad||28)+'px">'+(f.ruler?'<div class="rulerhost" data-r="'+f.ruler+'"></div>':'')+f.h+(f.toast?'<span class="toast-s">'+f.toast+'</span>':'')+'</div><p>'+f.d+'</p></article>'});
 gal.innerHTML=html;
 [].forEach.call(gal.querySelectorAll('.rulerhost'),function(h){var s=+h.dataset.r,r=document.createElement('div');r.className='ruler';var x='';for(var c=1;c<=12;c++)x+='<i data-c="'+c+'" class="'+(c<=s?'on':'')+(SPANS.indexOf(c)>-1?' mark':'')+'"></i>';r.innerHTML=x;h.appendChild(r)});
-[].forEach.call(gal.querySelectorAll('.show-guide'),function(grp){var n=natural(grp),cl=grp.querySelector(':scope>.gbody>.content-line');cl.style.top=Math.max(0,n-CHROME)+'px';cl.firstChild.textContent='Contenido '+n+' px';var b=grp.querySelector('[data-nat]');if(b)b.textContent=n});
+[].forEach.call(gal.querySelectorAll('.show-guide'),function(grp){var n=natural(grp),cl=grp.querySelector(':scope>.gbody>.content-line');cl.style.top=Math.max(0,n-CHROME)+'px';cl.firstChild.textContent='Contenido'});
 })();
 </script>
