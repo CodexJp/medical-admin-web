@@ -111,6 +111,7 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .gname{font-size:11px;font-weight:600;color:var(--blue-text);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .grp.flash{box-shadow:0 0 0 3px rgba(59,130,246,.35)}
 .sp{flex:1}
+.vsep{width:1px;height:16px;background:var(--border-strong);margin:0 4px;flex:none}
 .tool{width:28px;height:28px;border-radius:6px;border:0;background:transparent;color:var(--blue-text);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 .tool:hover:not([aria-disabled=true]){background:var(--surface)}
 .tool[aria-disabled=true]{opacity:.35;cursor:not-allowed}
@@ -200,6 +201,9 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
   <symbol id="i-grip" viewBox="0 0 14 14"><circle cx="4" cy="3" r="1.2"/><circle cx="10" cy="3" r="1.2"/><circle cx="4" cy="7" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="4" cy="11" r="1.2"/><circle cx="10" cy="11" r="1.2"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-fplus" viewBox="0 0 24 24"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
@@ -346,7 +350,7 @@ function gHtml(g,sibs){
   return'<section class="grp'+(g.sub?' sub':'')+'" role="listitem" data-id="'+g.id+'" style="grid-column:span '+eff(g)+'">'+
    '<div class="band" data-band><span class="grip" title="Arrastre para mover el grupo">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+esc(g.name)+'</span><span class="sp"></span>'+
    '<button type="button" class="tool" data-act="up" title="Subir grupo" aria-label="Subir grupo '+esc(g.name)+'"'+(k<=0?' aria-disabled="true"':'')+'>'+svg('i-up')+'</button>'+
-   '<button type="button" class="tool" data-act="down" title="Bajar grupo" aria-label="Bajar grupo '+esc(g.name)+'"'+(k>=gi.length-1?' aria-disabled="true"':'')+'>'+svg('i-down')+'</button></div>'+
+   '<button type="button" class="tool" data-act="down" title="Bajar grupo" aria-label="Bajar grupo '+esc(g.name)+'"'+(k>=gi.length-1?' aria-disabled="true"':'')+'>'+svg('i-down')+'</button>'+'<span class="vsep"></span><button type="button" class="tool" title="Agregar pregunta" aria-label="Agregar pregunta">'+svg('i-plus')+'</button><button type="button" class="tool" title="Agregar subgrupo" aria-label="Agregar subgrupo">'+svg('i-fplus')+'</button><button type="button" class="tool" title="Renombrar" aria-label="Renombrar">'+svg('i-pencil')+'</button><button type="button" class="tool" title="Duplicar" aria-label="Duplicar">'+svg('i-copy')+'</button><button type="button" class="tool" title="Eliminar" aria-label="Eliminar">'+svg('i-trash')+'</button>'+'</div>'+
    '<div class="gbody" style="'+bodyMin(g.minH)+'">'+items+'<div class="content-line"><span></span></div></div><div class="guide-h"></div>'+handleHtml(g)+'</section>'}
 function render(){canvas.innerHTML=model.map(function(g){return gHtml(g,model)}).join('')}
 render();
@@ -442,7 +446,7 @@ canvas.addEventListener('pointerdown',function(e){if(readMode||e.button!==0)retu
 function miniGrp(o){
   o=o||{};var span=o.span||12,minH=o.minH||0;
   var hd=o.noHandles?'':'<button type="button" tabindex="-1" class="handle'+(o.hs||'')+'" data-tip="Arrastre para redimensionar. El grupo mide el mayor entre su contenido y el alto que fije.">'+(o.badge?'<span class="badge">'+o.badge+'</span>':'')+'</button>';
-  var band=o.noHandles?'':'<div class="band"><span class="grip">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+(o.name||'Signos vitales')+'</span><span class="sp"></span><span class="tool">'+svg('i-up')+'</span><span class="tool">'+svg('i-down')+'</span></div>';
+  var band=o.noHandles?'':'<div class="band"><span class="grip">'+svg('i-grip','dots')+'</span>'+svg('i-folder')+'<span class="gname">'+(o.name||'Signos vitales')+'</span><span class="sp"></span><span class="tool">'+svg('i-up')+'</span><span class="tool">'+svg('i-down')+'</span><span class="vsep"></span><span class="tool">'+svg('i-plus')+'</span><span class="tool">'+svg('i-fplus')+'</span><span class="tool">'+svg('i-pencil')+'</span><span class="tool">'+svg('i-copy')+'</span><span class="tool">'+svg('i-trash')+'</span></div>';
   var qs=(o.qs||['Presión arterial|mmHg|text|1','Frecuencia cardíaca|lpm']).map(function(x){var a=x.split('|');return qHtml(Q(a[0],a[1],a[2]||'text',a[3]))}).join('');
   return'<section class="grp mini'+(o.cls?' '+o.cls:'')+'" style="grid-column:span '+span+'">'+band+'<div class="gbody" style="'+bodyMin(minH)+'">'+qs+'<div class="content-line"><span></span></div></div><div class="guide-h"></div>'+hd+'</section>'}
 function cv(x){return'<div class="cv">'+x+'</div>'}
