@@ -93,17 +93,17 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .frame{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card)}
 .frame .fh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--border)}
 .crumb{display:flex;gap:6px;align-items:center;color:var(--muted)} .crumb b{color:var(--text);font-weight:500}
-.area-bar{margin:12px 16px 0;background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600}
+.area-bar{margin:12px 16px 0;background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:8px;padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 .canvas-bg{background:var(--bg);border-radius:0 0 16px 16px}
 #canvas{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;align-items:start;padding:20px 16px 32px;position:relative}
 
 /* grupo: borde y banda AZULES, también el subgrupo */
 .grp{background:var(--surface);border:1.5px solid var(--blue-500);border-radius:12px;position:relative;min-width:0;transition:box-shadow .15s}
-.grp.sub{grid-column:span 12;border-radius:8px}
+.grp.sub{grid-column:span 12;border-radius:8px;border-color:#dbeafe;margin-left:14px}
 .grp.is-source{opacity:.38;outline:2px dashed var(--blue-500);outline-offset:3px}
 .grp.resizing{box-shadow:0 0 0 3px rgba(59,130,246,.2)}
 .band{display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 6px;background:var(--blue-50);border-radius:10px 10px 0 0;border-bottom:1.5px solid var(--blue-500);cursor:grab;user-select:none;touch-action:none}
-.grp.sub .band{border-radius:6px 6px 0 0}
+.grp.sub .band{border-radius:6px 6px 0 0;background:var(--surface);border-bottom-color:#dbeafe}
 .band:active{cursor:grabbing}
 .band .grip{color:var(--blue-text);opacity:.6;display:flex;width:20px;height:24px;align-items:center;justify-content:center;border-radius:4px}
 .band:hover .grip{opacity:1}
@@ -119,7 +119,18 @@ button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px}
 .q{grid-column:span 12;border:1.5px dashed var(--border-strong);border-radius:8px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:5px;min-width:0}
 @container (min-width:300px){.q{grid-column:span 6}}
 @container (min-width:500px){.q{grid-column:span 4}}
-.q label{font-size:12px;font-weight:500;color:var(--text-2)} .q label i{color:var(--danger);font-style:normal}
+.q{border-width:1.5px;padding:12px;gap:0}
+.qh{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:6px}
+.qg{order:1;display:flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:-4px;color:var(--muted)}
+.q label{order:2;flex:1;min-width:48px;margin-bottom:6px;font-size:13px;line-height:20px;font-weight:500;color:var(--text-2);overflow-wrap:break-word} .q label i{color:var(--danger);font-style:normal}
+.qm{order:3;margin-left:auto;display:flex;align-items:center;gap:4px;flex:none}
+.qi{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.qc{border-radius:2px;padding:1px 5px;font:600 10px/14px var(--font);letter-spacing:.05em}
+.t-txt{background:#e0e7ff;color:#3730a3}.t-txl{background:#ccfbf1;color:#115e59}.t-lst{background:#ffe4e6;color:#9f1239}
+.qs{background:var(--surface-2);color:var(--muted)}
+.qs b{font-weight:600;display:none}.qs .s12{display:inline}
+@container (min-width:300px){.qs .s12{display:none}.qs .s6{display:inline}}
+@container (min-width:500px){.qs .s6{display:none}.qs .s4{display:inline}}
 .ctl{height:34px;border:1px solid var(--border);border-radius:6px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;padding:0 10px;color:var(--faint);font-size:13px}
 .ctl small{font:11px var(--mono);color:var(--faint)}
 .ctl.area{flex:1;min-height:56px;align-items:flex-start;padding-top:8px}
@@ -187,6 +198,8 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-grip" viewBox="0 0 14 14"><circle cx="4" cy="3" r="1.2"/><circle cx="10" cy="3" r="1.2"/><circle cx="4" cy="7" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="4" cy="11" r="1.2"/><circle cx="10" cy="11" r="1.2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
@@ -215,7 +228,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
         <div class="when"><span class="tag">Sistema anterior (JSF)</span><span>Vigente en el legado</span></div>
         <h3>Cada grupo se redimensionaba y se movía con el mouse</h3>
         <div class="sk"><div class="old-g"><div class="t">GRUPO</div></div>
-          <div class="old-menu"><b>Mover</b> · <b>Redimensionar</b><br>Ancho <span>[ 320 ] − +</span><br>Alto <span>[ 180 ] − +</span></div></div>
+          <div class="old-menu"><b>Mover</b> · <b>Redimensionar</b><br>Ancho <span>[ ] − +</span><br>Alto <span>[ ] − +</span></div></div>
         <p>Asa de ancho y alto en el grupo, arrastre dentro del padre y un menú con medidas numéricas. <span class="strong">Los elementos de adentro no se reacomodaban solos.</span></p>
         <div class="src">[Source: FormatCanvas.java:640-731; editDimensionGroup.xhtml]</div>
       </article>
@@ -230,7 +243,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--border);color
         <div class="when"><span class="tag">Versión nueva · 23 al 24 de ago.</span><span>Retirada el 24</span></div>
         <h3>Asa de alto en el borde inferior del grupo</h3>
         <div class="sk"><div class="oldh"><div class="cross">sin etiqueta, sin medida</div></div></div>
-        <p>Mínimo 40 px y el grupo crecía con su contenido. Se retiró por ser una «línea rara abajo del grupo». <span class="strong">El alto vuelve, pero con la pestaña de la esquina, con medida visible y guardado como mínimo.</span></p>
+        <p>El grupo crecía con su contenido. Se retiró por ser una «línea rara abajo del grupo». <span class="strong">El alto vuelve, pero con la pestaña de la esquina, con medida visible y guardado como mínimo.</span></p>
         <div class="src">920d27127 → retirada en 7d82e8015</div>
       </article>
     </div>
@@ -322,7 +335,8 @@ function svg(n,c){return'<svg class="i'+(c?' '+c:'')+'" aria-hidden="true"><use 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function qHtml(q){
   var c=q.type==='area'?'<div class="ctl area"></div>':'<div class="ctl'+(q.type==='sel'?' sel':'')+'">'+(q.type==='sel'?'Seleccione':'<span></span>')+(q.unit?'<small>'+esc(q.unit)+'</small>':'')+'</div>';
-  return'<div class="q"><label>'+esc(q.label)+(q.req?' <i>*</i>':'')+'</label>'+c+'</div>'}
+  var t=q.type==='area'?['TXL','t-txl']:q.type==='sel'?['LST','t-lst']:['TXT','t-txt'];
+  return'<div class="q"><div class="qh"><span class="qm"><span class="qi">'+svg('i-copy')+'</span><span class="qi">'+svg('i-trash')+'</span><span class="qc '+t[1]+'">'+t[0]+'</span><span class="qc qs"><b class="s12">L</b><b class="s6">M</b><b class="s4">S</b></span></span><span class="qg">'+svg('i-grip','dots')+'</span><label>'+esc(q.label)+(q.req?' <i>*</i>':'')+'</label></div>'+c+'</div>'}
 function bodyMin(h){return h?'min-height:'+Math.max(0,h-CHROME)+'px':''}
 function handleHtml(g,extra){
   return'<button type="button" class="handle'+(extra||'')+'" role="slider" aria-label="Redimensionar el grupo '+esc(g.name)+'" aria-valuemin="'+MIN_H+'" aria-valuenow="'+(g.minH||MIN_H)+'" aria-valuetext="'+(g.minH?'alto fijado':'alto automático')+'" data-tip="Arrastre para redimensionar. El grupo mide el mayor entre su contenido y el alto que fije.">'+'<span class="badge"></span></button>'}
