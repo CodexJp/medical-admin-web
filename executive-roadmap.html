@@ -736,9 +736,10 @@
           </p>
           <div class="mt-4 flex items-center gap-2 text-[11px] font-medium">
             <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">0</span> terminadas</span>
-            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">6</span> por construir</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">7</span> por construir</span>
           </div>
           <ul class="mt-4 space-y-2 text-sm text-ink-700">
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Seguridad y control de accesos, obligatorio antes de la primera clínica</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Pruebas de aceptación con usuarios reales</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Capacitación al equipo de Hypersoft</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Retiro de versiones antiguas ya migradas</li>
@@ -952,7 +953,7 @@
               S('Spring Boot 4.0.2') + ' como framework de todos los microservicios (migrado desde Boot 3.5).',
               S('Java 25') + ' (Temurin 25.0.3) como runtime, con compilación nativa (GraalVM) para arranque rápido.',
               'Conexión a base de datos con ' + S('mariadb-java-client') + ' (el RDS real es MariaDB 10.11).',
-              'POM padre corporativo que impone gates automáticos a los 12 repos: cobertura de pruebas, escaneo de seguridad y reglas de arquitectura.',
+              'POM padre corporativo que impone gates automáticos a los 12 repos: cobertura de pruebas y reglas de arquitectura.',
               'Arquitectura ' + S('N-Tier') + ' estricta (Gateway &rarr; Orquestador &rarr; Capacidad de Negocio) + hexagonal por repositorio.'
             ])
           + mk('Infraestructura en la nube (AWS)', 'done', [
@@ -974,12 +975,12 @@
               'Primer módulo clínico ' + S('de punta a punta') + ': administración de duración de citas (React &rarr; orquestador &rarr; capacidad de negocio &rarr; datos).'
             ])
           + mk('Autenticación y accesos', 'done', [
-              S('AWS Cognito') + ' operando: inicio de sesión único (SSO) sobre los frontends, con validación de acceso (JWT) en el gateway.',
+              S('AWS Cognito') + ' operando: inicio de sesión único (SSO) sobre los frontends, con validación de acceso (JWT) en el gateway, construida y probada; queda activa en todos los servicios antes de que la primera clínica use la versión nueva.',
               'Administración de roles y permisos (RBAC) por clínica.'
             ])
           + mk('Forma de trabajo y calidad', 'done', [
               'Pruebas desde el día uno: caracterización del legacy + JUnit 5.',
-              'Gates que bloquean si no se cumplen: cobertura (&ge;80%), seguridad (OWASP) y arquitectura (ArchUnit).',
+              'Controles que bloquean si no se cumplen: cobertura de pruebas (&ge;80%) y arquitectura (ArchUnit).',
               'Flujo de trabajo del equipo (Agent Teams + worktrees) calibrado con el primer módulo.'
             ])
           + gitflowSection()
@@ -1088,7 +1089,13 @@
         badgeClass: 'text-ink-500', numClass: 'bg-ink-100 text-ink-700',
         body:
           intro('Aún no iniciado — ' + S('planeado') + '. Verificar, capacitar y entregar:')
-          + counter(0, 'terminadas', 6, 'por construir')
+          + counter(0, 'terminadas', 7, 'por construir')
+          + mk('Seguridad y control de accesos · obligatorio antes de que la primera clínica use la versión nueva', 'todo', [
+              'Ninguna API responde sin una sesión válida.',
+              'El servidor revisa el permiso de cada operación, en todos los módulos.',
+              'Una clínica no puede ver ni cambiar datos de otra, probado con sesión real.',
+              'Revisión automática de seguridad de nuestro código.'
+            ])
           + mk('Alcance', 'todo', [
               'Pruebas de aceptación con usuarios reales.',
               'Capacitación al equipo de Hypersoft.',
