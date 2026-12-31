@@ -723,7 +723,7 @@
               <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-500"></span>61% desplegado en desarrollo</span>
               <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-300"></span>4% listo, esperando mezcla</span>
             </div>
-            <p class="mt-1.5 text-[11px] text-ink-500">La cifra es de los ajustes y pendientes. Seguridad está por construir y todavía no tiene cifra.</p>
+            <p class="mt-1.5 text-[11px] text-ink-500">La cifra es de los ajustes y pendientes. Seguridad se cuenta aparte, abajo.</p>
           </div>
 
           <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-medium">
@@ -732,6 +732,10 @@
             <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">228</span> por construir</span>
           </div>
           <p class="mt-4 text-[11px] font-semibold text-ink-500 uppercase tracking-wider">Seguridad y control de accesos</p>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">0</span> terminadas</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">10</span> por construir</span>
+          </div>
           <ul class="mt-2 space-y-2 text-sm text-ink-700">
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Cada persona entra con su propia sesión y cada acción queda a su nombre</span></li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Cada usuario ve y hace lo que su perfil le permite, en las pantallas y en los servidores</span></li>
@@ -1125,7 +1129,8 @@
         body:
           intro('Lo que se cierra ' + S('antes de que el primer consultorio use la versión nueva') + '.')
           + counter(431, 'terminadas', 269, 'por terminar')
-          + mk('Seguridad y control de accesos · por construir', 'todo', [
+          + '<p class="mt-1.5 text-[11px] text-ink-500">Ajustes y pendientes. Seguridad se cuenta aparte.</p>'
+          + mk('Seguridad y control de accesos · 10 historias por construir', 'todo', [
               'Una puerta de entrada única: cada persona trabaja con su propia sesión y cada acción queda a su nombre.',
               'Cada usuario ve y hace lo que su perfil le permite, en las pantallas y en los servidores.',
               'Comunicación controlada entre los servicios de la plataforma.',
@@ -1133,7 +1138,7 @@
               'Revisión de seguridad del código antes de la primera clínica.',
               'Creación de usuarios y asignación de perfiles desde Control de Accesos.',
               'Cada clínica llega con sus perfiles y usuarios ya cargados.',
-              'Es requisito para que la primera clínica use la versión nueva.'
+              'Es requisito para que la primera clínica use la versión nueva. Todavía no tiene fecha.'
             ])
           + mk('Ajustes y pendientes', 'todo', [
               'Ajustes y correcciones de citas, horarios, profesionales y consultorios.',
