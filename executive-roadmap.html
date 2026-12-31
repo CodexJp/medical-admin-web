@@ -87,7 +87,7 @@
             <strong class="text-ink-900">Quedan pendientes conocidos</strong>: una de las siete funcionalidades de la entrega —medicamentos e insumos— tiene su pantalla sin publicar,
             y hay observaciones de calidad abiertas. <strong class="text-ink-900">Esa firma no habilita todavía poner a operar
             ningún consultorio con el sistema nuevo.</strong> Sigue la <strong class="text-ink-900">Entrega 4 (Facturación)</strong>,
-            que <strong class="text-ink-900">arrancó el 31 de agosto</strong>, y después el <strong class="text-ink-900">despliegue por clínica</strong>. El
+            que <strong class="text-ink-900">arrancó el 31 de agosto</strong>, junto con la <strong class="text-ink-900">deuda y la seguridad</strong> que se cierran antes del piloto, y después el <strong class="text-ink-900">despliegue por clínica</strong>. El
             cronograma de las entregas restantes se afina sobre el ritmo real medido.
           </p>
         </div>
@@ -330,7 +330,7 @@
     <section>
       <div class="flex items-baseline justify-between mb-8">
         <h2 class="text-sm font-semibold text-ink-500 uppercase tracking-wider">Hoja de ruta</h2>
-        <span class="text-xs text-ink-400">5 entregas + despliegue por clínica + soporte continuo · cronograma en re-planeación</span>
+        <span class="text-xs text-ink-400">5 entregas + deuda y seguridad + despliegue por clínica + soporte continuo · cronograma en re-planeación</span>
       </div>
 
       <div class="rounded-2xl bg-white border border-ink-200 p-8 shadow-soft">
@@ -651,32 +651,28 @@
           <h3 class="text-lg font-semibold text-ink-950">Facturación</h3>
           <p class="mt-3 text-sm text-ink-600 leading-relaxed">
             Todo lo financiero y administrativo: convenios, rangos de facturación,
-            manejo de medicamentos e insumos, y reportes regulatorios. Además <strong class="text-ink-800">absorbe los
-            pendientes de las tres entregas anteriores</strong> y el trabajo que va apareciendo al construir, por eso su
-            tamaño creció de 148 tareas a más de 1.100 a medida que se mapea todo el dominio de facturación; de esas, unas 250 se
-            difirieron a fases posteriores para concentrar esta entrega en el núcleo facturable.
+            manejo de medicamentos e insumos, y reportes regulatorios. Las <strong class="text-ink-800">148 historias
+            del plan están terminadas</strong>; faltan 25 tareas que se sumaron al construir.
           </p>
 
           <div class="mt-5">
             <div class="flex items-center justify-between mb-1.5">
               <span class="text-[11px] font-semibold text-indigo-700 uppercase tracking-wider">Avance</span>
-              <span class="text-[11px] font-medium text-ink-500"><span class="text-xs font-bold text-indigo-700">69%</span> · terminado o listo</span>
+              <span class="text-[11px] font-medium text-ink-500"><span class="text-xs font-bold text-indigo-700">86%</span> · terminado</span>
             </div>
             <div class="h-2 w-full rounded-full bg-ink-100 overflow-hidden flex">
-              <div class="h-full bg-indigo-500" style="width: 66%"></div>
-              <div class="h-full bg-indigo-300" style="width: 3%"></div>
+              <div class="h-full bg-indigo-500" style="width: 86%"></div>
             </div>
             <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-500">
-              <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-500"></span>66% desplegado en desarrollo</span>
-              <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-300"></span>3% listo, esperando mezcla</span>
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-500"></span>86% desplegado en desarrollo</span>
             </div>
-            <p class="mt-1.5 text-[11px] text-ink-500">En desarrollo ya funcionan <strong class="text-ink-700">las pantallas de administración de Facturación</strong>. Falta emitir la factura electrónica ante la DIAN.</p>
+            <p class="mt-1.5 text-[11px] text-ink-500">Crear facturas ya funciona en desarrollo. <strong class="text-ink-700">Falta emitirlas</strong> ante la DIAN.</p>
           </div>
 
           <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-medium">
-            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">579</span> terminadas</span>
-            <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">53</span> en revisión</span>
-            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">237</span> por construir</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">148</span> terminadas</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">14</span> en curso o revisión</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">11</span> por construir</span>
           </div>
           <ul class="mt-4 space-y-2 text-sm text-ink-700">
             <li class="flex gap-2"><span class="text-emerald-500 mt-0.5">✓</span> <span>Medios de pago <span class="text-ink-400">· en desarrollo</span></span></li>
@@ -685,9 +681,69 @@
             <li class="flex gap-2"><span class="text-emerald-500 mt-0.5">✓</span> <span>Administración de convenios y EPS <span class="text-ink-400">· en desarrollo</span></span></li>
             <li class="flex gap-2"><span class="text-emerald-500 mt-0.5">✓</span> <span>Manuales tarifarios y precios <span class="text-ink-400">· en desarrollo</span></span></li>
             <li class="flex gap-2"><span class="text-emerald-500 mt-0.5">✓</span> <span>Rangos de facturación electrónica <span class="text-ink-400">· en desarrollo</span></span></li>
-            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Medicamentos e insumos <span class="text-ink-400">· inventario en desarrollo; falta la entrega de artículos</span></span></li>
-            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Reportes RIPS <span class="text-ink-400">· se generan; falta probar el envío real</span></span></li>
-            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Órdenes y facturas <span class="text-ink-400">· en curso; falta la emisión electrónica</span></span></li>
+            <li class="flex gap-2"><span class="text-emerald-500 mt-0.5">✓</span> <span>Crear facturas, desde cero o desde una orden <span class="text-ink-400">· en desarrollo</span></span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Emitir facturas y notas <span class="text-ink-400">· en espera de respuesta del servicio de facturación electrónica en las pruebas</span></span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Reportes RIPS <span class="text-ink-400">· se generan; falta el envío real, que depende de esa misma prueba</span></span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Carga masiva de órdenes <span class="text-ink-400">· en construcción</span></span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Medicamentos e insumos <span class="text-ink-400">· inventario en desarrollo; faltan la entrega de artículos y la carga de existencias desde SAP</span></span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Cobro de promoción y prevención en la recepción <span class="text-ink-400">· en construcción</span></span></li>
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Revisión Go/No-Go de la entrega <span class="text-ink-400">· cuando cierre lo anterior</span></span></li>
+          </ul>
+        </article>
+
+        <!-- DEUDA Y SEGURIDAD: antes del piloto -->
+        <article class="phase-card rounded-2xl bg-white border border-ink-200 p-6 opacity-95">
+          <div class="flex items-center justify-between mb-4">
+            <span class="inline-flex items-center justify-center size-9 rounded-lg bg-indigo-100 text-indigo-700">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.800-1-8-4.500-8-9V6l8-3zM9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="text-[10px] font-semibold text-indigo-600 uppercase tracking-wider">● En curso</span>
+          </div>
+          <h3 class="text-lg font-semibold text-ink-950">Deuda y seguridad</h3>
+          <div class="mt-2 flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+              Antes del piloto en el primer consultorio
+            </span>
+          </div>
+          <p class="mt-3 text-sm text-ink-600 leading-relaxed">
+            Los ajustes y pendientes de las entregas anteriores, y el frente de seguridad y control de accesos.
+            <strong class="text-ink-800">Se cierra antes de que el primer consultorio use la versión nueva</strong>.
+          </p>
+
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-semibold text-indigo-700 uppercase tracking-wider">Avance</span>
+              <span class="text-[11px] font-medium text-ink-500"><span class="text-xs font-bold text-indigo-700">65%</span> · terminado o listo</span>
+            </div>
+            <div class="h-2 w-full rounded-full bg-ink-100 overflow-hidden flex">
+              <div class="h-full bg-indigo-500" style="width: 61%"></div>
+              <div class="h-full bg-indigo-300" style="width: 4%"></div>
+            </div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-500">
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-500"></span>61% desplegado en desarrollo</span>
+              <span class="inline-flex items-center gap-1.5"><span class="inline-block h-2 w-2 rounded-sm bg-indigo-300"></span>4% listo, esperando mezcla</span>
+            </div>
+            <p class="mt-1.5 text-[11px] text-ink-500">La cifra es de los ajustes y pendientes. Seguridad está por construir y todavía no tiene cifra.</p>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">431</span> terminadas</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 text-indigo-700 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">41</span> en curso o revisión</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1 whitespace-nowrap"><span class="font-bold text-xs">228</span> por construir</span>
+          </div>
+          <p class="mt-4 text-[11px] font-semibold text-ink-500 uppercase tracking-wider">Seguridad y control de accesos</p>
+          <ul class="mt-2 space-y-2 text-sm text-ink-700">
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Cada persona entra con su propia sesión y cada acción queda a su nombre</span></li>
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Cada usuario ve y hace lo que su perfil le permite, en las pantallas y en los servidores</span></li>
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Cada clínica trabaja únicamente con su propia información</span></li>
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Comunicación controlada entre los servicios de la plataforma</span></li>
+            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> <span>Revisión de seguridad del código</span></li>
+          </ul>
+          <p class="mt-4 text-[11px] font-semibold text-ink-500 uppercase tracking-wider">Ajustes y pendientes</p>
+          <ul class="mt-2 space-y-2 text-sm text-ink-700">
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Ajustes y correcciones de citas, horarios, profesionales y consultorios</span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Ajustes y correcciones de historia clínica, formatos y atención</span></li>
+            <li class="flex gap-2"><span class="text-indigo-500 mt-0.5">◐</span> <span>Mejoras internas: pruebas automáticas, despliegue y rendimiento</span></li>
           </ul>
         </article>
 
@@ -736,10 +792,9 @@
           </p>
           <div class="mt-4 flex items-center gap-2 text-[11px] font-medium">
             <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">0</span> terminadas</span>
-            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">7</span> por construir</span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-ink-100 text-ink-600 px-2.5 py-1"><span class="font-bold text-xs">6</span> por construir</span>
           </div>
           <ul class="mt-4 space-y-2 text-sm text-ink-700">
-            <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Seguridad y control de accesos, obligatorio antes de la primera clínica</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Pruebas de aceptación con usuarios reales</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Capacitación al equipo de Hypersoft</li>
             <li class="flex gap-2"><span class="text-ink-400 mt-0.5">→</span> Retiro de versiones antiguas ya migradas</li>
@@ -800,7 +855,7 @@
                 <span class="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Recién entregado</span>
               </div>
               <h4 class="text-lg font-semibold mb-2">Las pantallas de Facturación</h4>
-              <p class="text-sm text-ink-300">En el ambiente de desarrollo ya funcionan <strong class="text-white">clientes, convenios, tarifas, lista de medicamentos, medios de pago y rangos de facturación</strong>, además del inventario de farmacia y la generación de los RIPS. También se imprimen la historia clínica, las órdenes y el consentimiento, que era un pendiente de la Entrega 3.</p>
+              <p class="text-sm text-ink-300">En el ambiente de desarrollo ya funcionan <strong class="text-white">clientes, convenios, tarifas, lista de medicamentos, medios de pago, rangos de facturación y la creación de facturas</strong>, además del inventario de farmacia y la generación de los RIPS. También se imprimen la historia clínica, las órdenes y el consentimiento, que era un pendiente de la Entrega 3.</p>
             </div>
 
             <div class="rounded-xl bg-white/5 border border-white/10 p-5 backdrop-blur">
@@ -809,7 +864,7 @@
                 <span class="text-xs font-semibold text-violet-300 uppercase tracking-wider">A continuación</span>
               </div>
               <h4 class="text-lg font-semibold mb-2">Cerrar la Facturación</h4>
-              <p class="text-sm text-ink-300">Terminar la creación de facturas y notas, la emisión electrónica ante la DIAN, el envío real de los RIPS y la entrega de artículos de farmacia. Después, la revisión Go/No-Go de la Entrega 4 y preparar el despliegue por clínica.</p>
+              <p class="text-sm text-ink-300">Emitir facturas y notas ante la DIAN, enviar los RIPS, y terminar la carga masiva de órdenes y la entrega de artículos de farmacia. Después, la revisión Go/No-Go de la Entrega 4. La deuda y la seguridad también se cierran antes del piloto en el primer consultorio.</p>
             </div>
           </div>
         </div>
@@ -1040,20 +1095,51 @@
         badgeClass: 'text-ink-500', numClass: 'bg-ink-100 text-ink-700',
         body:
           intro('En curso desde el ' + S('31 de agosto') + '. Todo lo financiero y administrativo:')
-          + counter(579, 'terminadas', 290, 'por construir')
-          + mk('Alcance', 'todo', [
-              'Medios de pago — en desarrollo.',
-              'Administración de clientes — en desarrollo.',
-              'Lista de medicamentos — en desarrollo.',
-              'Administración de convenios y EPS — en desarrollo.',
-              'Manuales tarifarios y precios — en desarrollo.',
-              'Rangos de facturación electrónica — en desarrollo.',
-              'Medicamentos e insumos — inventario en desarrollo; falta la entrega de artículos.',
-              'Reportes RIPS — se generan; falta probar el envío real.',
-              'Órdenes y facturas — en curso; falta la emisión electrónica.'
+          + counter(148, 'terminadas', 25, 'por terminar')
+          + mk('Ya funciona en desarrollo', 'done', [
+              'Medios de pago.',
+              'Administración de clientes.',
+              'Lista de medicamentos.',
+              'Administración de convenios y EPS.',
+              'Manuales tarifarios y precios.',
+              'Rangos de facturación electrónica.',
+              'Crear facturas, desde cero o desde una orden.',
+              'Inventario de farmacia y generación de los RIPS.'
+            ])
+          + mk('Lo que falta', 'todo', [
+              'Emitir facturas y notas — en espera de respuesta del servicio de facturación electrónica en las pruebas.',
+              'Reportes RIPS — se generan; falta el envío real, que depende de esa misma prueba.',
+              'Carga masiva de órdenes — en construcción.',
+              'Medicamentos e insumos — inventario en desarrollo; faltan la entrega de artículos y la carga de existencias desde SAP.',
+              'Cobro de promoción y prevención en la recepción — en construcción.',
+              'Revisión Go/No-Go de la entrega — cuando cierre lo anterior.',
+              'Terminar el cobro de una entrega de farmacia que quedó a medias, y crear fórmulas desde farmacia.'
             ])
           + mk('Nota para el equipo', 'todo', [
               'El cumplimiento regulatorio (DIAN / RIPS) y los cálculos monetarios se blindan con pruebas de caracterización antes de migrar cada cálculo.'
+            ])
+      },
+      {
+        n: '', title: 'Deuda y seguridad', badge: 'Antes del piloto en el primer consultorio',
+        badgeClass: 'text-ink-500', numClass: 'hidden',
+        body:
+          intro('Lo que se cierra ' + S('antes de que el primer consultorio use la versión nueva') + '.')
+          + counter(431, 'terminadas', 269, 'por terminar')
+          + mk('Seguridad y control de accesos · por construir', 'todo', [
+              'Una puerta de entrada única: cada persona trabaja con su propia sesión y cada acción queda a su nombre.',
+              'Cada usuario ve y hace lo que su perfil le permite, en las pantallas y en los servidores.',
+              'Comunicación controlada entre los servicios de la plataforma.',
+              'Cada clínica trabaja únicamente con su propia información, comprobado módulo por módulo.',
+              'Revisión de seguridad del código antes de la primera clínica.',
+              'Creación de usuarios y asignación de perfiles desde Control de Accesos.',
+              'Cada clínica llega con sus perfiles y usuarios ya cargados.',
+              'Es requisito para que la primera clínica use la versión nueva.'
+            ])
+          + mk('Ajustes y pendientes', 'todo', [
+              'Ajustes y correcciones de citas, horarios, profesionales y consultorios.',
+              'Ajustes y correcciones de historia clínica, formatos y atención.',
+              'Mejoras internas: pruebas automáticas, despliegue y rendimiento.',
+              'Unas 250 tareas más se difirieron a fases posteriores y no están en esta cuenta.'
             ])
       },
       {
@@ -1090,13 +1176,7 @@
         badgeClass: 'text-ink-500', numClass: 'bg-ink-100 text-ink-700',
         body:
           intro('Aún no iniciado — ' + S('planeado') + '. Verificar, capacitar y entregar:')
-          + counter(0, 'terminadas', 7, 'por construir')
-          + mk('Seguridad y control de accesos · obligatorio antes de que la primera clínica use la versión nueva', 'todo', [
-              'Ninguna API responde sin una sesión válida.',
-              'El servidor revisa el permiso de cada operación, en todos los módulos.',
-              'Una clínica no puede ver ni cambiar datos de otra, probado con sesión real.',
-              'Revisión automática de seguridad de nuestro código.'
-            ])
+          + counter(0, 'terminadas', 6, 'por construir')
           + mk('Alcance', 'todo', [
               'Pruebas de aceptación con usuarios reales.',
               'Capacitación al equipo de Hypersoft.',
